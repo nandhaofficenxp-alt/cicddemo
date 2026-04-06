@@ -1,0 +1,15 @@
+name: CI Pipeline
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Build Docker image
+        run: docker build -t ci-cd-demo .
+
+      - name: Run container to validate
+        run: docker run --rm ci-cd-demo python app.py
